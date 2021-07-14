@@ -4,3 +4,7 @@
 
 ### QEMU Integrate HACE  
 * [aspeed: Integrate HACE patch](https://patchwork.kernel.org/project/qemu-devel/patch/20210311234726.437676-3-joel@jms.id.au/)  
+
+### Package config
+* [yocto中增加包依赖配置 / how to add packageconfig in yocto](https://wiki.phytec.com/pages/viewpage.action?pageId=151257902)  
+* [autoconf/arguments](https://autotools.io/autoconf/arguments.html)  
