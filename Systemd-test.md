@@ -9,3 +9,31 @@
    done
    EOF
    ```
+
+1. Create service file
+```
+$ cat << EOF > /lib/systemd/system/d1_test.service
+[Unit]
+Description=Daemon1 test
+
+[Service]
+ExecStart=/tmp/daemon1.sh
+
+[Install]
+WantedBy=test.target
+EOF
+``` 
+```
+$ cat << EOF > /lib/systemd/system/d2_test.service
+[Unit]
+Description=Daemon2 test
+After=d1_test
+Wants=d1_test
+
+[Service]
+ExecStart=/tmp/daemon1.sh
+
+[Install]
+WantedBy=test.target
+EOF
+``` 
