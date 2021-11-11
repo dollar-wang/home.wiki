@@ -1,6 +1,6 @@
 1. Create daemon script
    ```
-   $ cat << EOF > /tmp/1.sh
+   $ cat << EOF > /tmp/daemon1.sh
    #!/bin/sh
    echo "`basename $0` run"
    while [ 1 ]
@@ -8,6 +8,8 @@
      sleep 5
    done
    EOF
+   $ chmod +x /tmp/daemon1.sh
+   $ cp /tmp/daemon1.sh /tmp/daemon2.sh
    ```
 
 1. Create service file
@@ -31,7 +33,7 @@ After=d1_test
 Wants=d1_test
 
 [Service]
-ExecStart=/tmp/daemon1.sh
+ExecStart=/tmp/daemon2.sh
 
 [Install]
 WantedBy=test.target
